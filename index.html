@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Hello</title>
+        <link rel="styleSheet" href="styles.css"/>
+    </head>
+    <body>
+        <h1>Hello</h1>
+        <canvas id="myCanvas"></canvas>
+        <div id="controls">
+            <button onclick="addRandomPoint()">Add Random Point</button>
+            <button onclick="addRandomSegment()">Add Random Segment</button>
+            <button onclick="removeRandomPoint()">Remove Random Point</button>
+        </div>
+        <script src="js/math/graph.js"></script>
+        <script src="js/primitives/point.js"></script>
+        <script src="js/primitives/segment.js"></script>
+
+        <script>
+            function addRandomPoint()
+            {
+                const ret = graph.tryAddPoint(
+                    new Point(
+                        Math.random() * myCanvas.width,
+                        Math.random() * myCanvas.height
+                    )
+                );
+                console.log(ret);
+                ctx.clearRect(0, 0, myCanvas.width, myCanvas.height);
+                graph.draw(ctx);
+            }
+
+            function addRandomSegment()
+            {
+                const ret = graph.tryAddSegment(
+                    new Segment(
+                    graph.points[Math.floor(Math.random() * graph.points.length)],
+                    graph.points[Math.floor(Math.random() * graph.points.length)])
+                );
+                console.log(ret);
+                ctx.clearRect(0, 0, myCanvas.width, myCanvas.height);
+                graph.draw(ctx);
+            }
+
+            function removeRandomPoint()
+            {                
+                graph.tryRemovePoint(Math.floor(Math.random() * graph.points.length));
+                
+                ctx.clearRect(0, 0, myCanvas.width, myCanvas.height);
+                graph.draw(ctx);
+            }
+
+            myCanvas.width = 600;
+            myCanvas.height = 600;
+
+            const ctx = myCanvas.getContext("2d");
+            
+            const p1 = new Point(100,200);
+            const p2 = new Point(200,200);
+            const p3 = new Point(300,400);
+            const p4 = new Point(400,100);
+
+            const s1 = new Segment(p1,p2);
+
+            const graph = new Graph([p1,p2,p3,p4], [s1]);
+            const canvas = document.getElementById('myCanvas');
+
+            canvas.addEventListener("mousedown", (event) => {
+                graph.selected = graph.getNearestPoint(event.offsetX, event.offsetY)
+                console.log(graph.selected);
+            })
+            // graph.draw(ctx);
+
+            animate();
+
+            function animate()
+            {
+                ctx.clearRect(0, 0, myCanvas.width, myCanvas.height);
+                graph.draw(ctx);
+
+                requestAnimationFrame(animate)
+            }
+
+        </script>
+    </body>
+</html>
