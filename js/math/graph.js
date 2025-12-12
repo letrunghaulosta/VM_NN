@@ -5,6 +5,7 @@ class Graph
         this.points = points;
         this.segments = segments;
         this.selected = null;
+        this.hovered = null;
     }
 
     draw(ctx)
@@ -18,11 +19,7 @@ class Graph
         {
             segment.draw(ctx);
         }
-
-        if(this.selected !== null)
-        {
-            this.selected.drawSelected(ctx)
-        }
+        
     }
 
     addPoint(point)
@@ -60,18 +57,10 @@ class Graph
         return true;
     }
 
-    removePoint(index)
+    removePoint(point)
     {
-        if(graph.points.length != 0)
-        {
-            graph.points.splice(index,1);
-        }
-    }
-
-    tryRemovePoint(index)
-    {
-        this.segments = this.segments.filter((s) => !s.includes(this.points[index]));
-        this.removePoint(index);
+        this.points = this.points.filter((p) => !p.equals(point));
+        this.segments = this.segments.filter((s) => !s.includes(point));
     }
 
     getNearestPoint(x, y, dist = 10)

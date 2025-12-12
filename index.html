@@ -15,7 +15,7 @@
         <script src="js/math/graph.js"></script>
         <script src="js/primitives/point.js"></script>
         <script src="js/primitives/segment.js"></script>
-
+        <script src="js/graphEditor.js"></script>
         <script>
             function addRandomPoint()
             {
@@ -44,8 +44,9 @@
 
             function removeRandomPoint()
             {                
-                graph.tryRemovePoint(Math.floor(Math.random() * graph.points.length));
-                
+                graph.removePoint(
+                    graph.points[Math.floor(Math.random() * graph.points.length)]
+                );                
                 ctx.clearRect(0, 0, myCanvas.width, myCanvas.height);
                 graph.draw(ctx);
             }
@@ -59,26 +60,18 @@
             const p2 = new Point(200,200);
             const p3 = new Point(300,400);
             const p4 = new Point(400,100);
-
             const s1 = new Segment(p1,p2);
 
             const graph = new Graph([p1,p2,p3,p4], [s1]);
-            const canvas = document.getElementById('myCanvas');
-
-            canvas.addEventListener("mousedown", (event) => {
-                graph.selected = graph.getNearestPoint(event.offsetX, event.offsetY)
-                console.log(graph.selected);
-            })
-            // graph.draw(ctx);
+            const graphEditor = new GraphEditor(myCanvas, graph);
 
             animate();
 
             function animate()
             {
                 ctx.clearRect(0, 0, myCanvas.width, myCanvas.height);
-                graph.draw(ctx);
-
-                requestAnimationFrame(animate)
+                graphEditor.display();
+                requestAnimationFrame(animate);
             }
 
         </script>
